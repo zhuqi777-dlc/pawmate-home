@@ -1,5 +1,5 @@
 // Generated from a content hash of the files in this app.
-const cacheName='pawmate-home-03d73bac5fde3e',assets=["./","manifest.webmanifest","login.js","app.bin","app192.png","app512.png"];
+const cacheName='pawmate-home-b1b5b010f7ca38',assets=["./","manifest.webmanifest","login.js","app.bin","app192.png","app512.png"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
  await cache.addAll(assets.map(p=>new Request(p,{cache:'reload',credentials:'omit',redirect:'error'})));

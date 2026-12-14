@@ -13,10 +13,12 @@ async function prepareOffline(){
  try{localStorage.getItem('pm.space')}catch{return status('仅临时保存')}
  if(!('serviceWorker' in navigator))return status('仅在线可用');
  const sw=navigator.serviceWorker;
- const failed=()=>{if(!sw.controller)status('请联网重开')};
+ // A parent scope may already control this page before this app's first install.
+ const installed=()=>sw.controller?.scriptURL===new URL('sw.js',location.href).href;
+ const failed=()=>{if(!installed())status('请联网重开')};
  const ready=()=>status('离线可用');
- if(sw.controller)ready();
- sw.addEventListener('controllerchange',()=>{if(sw.controller)ready()});
+ if(installed())ready();
+ sw.addEventListener('controllerchange',()=>{if(installed())ready()});
  if(navigator.standalone)navigator.storage?.persist?.().catch(()=>{});
  try{
    const registration=await sw.register('sw.js');
